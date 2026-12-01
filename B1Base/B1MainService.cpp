@@ -10,11 +10,12 @@
 //
 
 #include "B1Base.h"
+#include "B1Logger.h"
 #include "B1MainService.h"
 #include "B1SystemUtil.h"
+#include "B1Thread.h"
 #include "B1TickUtil.h"
 #include "B1Time.h"
-#include "B1SystemUtil.h"
 
 using namespace BnD;
 
@@ -25,7 +26,7 @@ B1MainService::B1MainService(int32 serviceID, int32 version, B1String&& buildDat
     , _mainServiceName(serviceName)
     , _systemServiceName(systemName)
     , _mainServiceStatus(MAIN_SERVICE_STATUS_STOPPED)
-    , _mainCondition()
+    , _stopRequested(false)
 {
 }
 
@@ -82,26 +83,26 @@ void B1MainService::wait()
     }
     uint32 nextWaitInterval = CONSTS_MAIN_THREAD_PROCESS_INTERVAL_DEFAULT;
     while (MAIN_SERVICE_STATUS_WORKING == _mainServiceStatus) {
-        if (_mainCondition.wait(nextWaitInterval) != true) {
-            uint64 begin = B1TickUtil::currentTick();
-            if (implWorking() != true) {
-                _mainServiceStatus = MAIN_SERVICE_STATUS_STOPPING;
-                stop();
-            }
-            else {
-                uint64 diff = B1TickUtil::diffTick(begin, B1TickUtil::currentTick());
-                if (CONSTS_MAIN_THREAD_PROCESS_INTERVAL_DEFAULT > diff) {
-                    nextWaitInterval = std::max<uint32>(CONSTS_MAIN_THREAD_PROCESS_INTERVAL_MIN, static_cast<uint32>(CONSTS_MAIN_THREAD_PROCESS_INTERVAL_DEFAULT - diff));
-                }
-                else {
-                    nextWaitInterval = CONSTS_MAIN_THREAD_PROCESS_INTERVAL_MIN;
-                }
-            }
+        B1Thread::sleep(nextWaitInterval);
+        if (_stopRequested) {
+            _mainServiceStatus = MAIN_SERVICE_STATUS_STOPPING;
+            break;
         }
-        else {
+        uint64 begin = B1TickUtil::currentTick();
+        if (implWorking() != true) {
             _mainServiceStatus = MAIN_SERVICE_STATUS_STOPPING;
         }
+        else {
+            uint64 diff = B1TickUtil::diffTick(begin, B1TickUtil::currentTick());
+            if (CONSTS_MAIN_THREAD_PROCESS_INTERVAL_DEFAULT > diff) {
+                nextWaitInterval = std::max<uint32>(CONSTS_MAIN_THREAD_PROCESS_INTERVAL_MIN, static_cast<uint32>(CONSTS_MAIN_THREAD_PROCESS_INTERVAL_DEFAULT - diff));
+            }
+            else {
+                nextWaitInterval = CONSTS_MAIN_THREAD_PROCESS_INTERVAL_MIN;
+            }
+        }
     }
+    B1LOG("stopping %s", toString().cString());
     implBeforeStop();
     implStop();
     _mainServiceStatus = MAIN_SERVICE_STATUS_STOPPED;
@@ -109,7 +110,7 @@ void B1MainService::wait()
 
 void B1MainService::stop()
 {
-    _mainCondition.signal();
+    _stopRequested = true;
 }
 
 B1String B1MainService::softwareRev() const

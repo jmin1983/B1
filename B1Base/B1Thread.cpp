@@ -66,6 +66,7 @@ void* B1Thread::threadFunc(void* param)
 bool B1Thread::run()
 {
     assert(0 == _handle);
+    setStatus(STATUS_READY);
 #if defined(_WIN32)
     _handle = (void*)::_beginthreadex(0, 0, threadFunc, this, 0, NULL);
 #else
@@ -75,9 +76,9 @@ bool B1Thread::run()
     }
 #endif
     if (0 == _handle) {
+        setStatus(STATUS_INVALID);
         return false;
     }
-    setStatus(STATUS_READY);
     return true;
 }
 
@@ -145,8 +146,8 @@ void B1Thread::setPriority(PRIORITY value)
 
 bool B1Thread::isAlive() const
 {
-    return STATUS_READY ==      _status ||
-           STATUS_RUNNING ==    _status;   //  locking?
+    B1AutoLock al(_statusLock);
+    return STATUS_READY == _status || STATUS_RUNNING == _status;
 }
 
 void B1Thread::sleep(uint32 millisecond)

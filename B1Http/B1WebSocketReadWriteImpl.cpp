@@ -14,10 +14,9 @@
 #include "B1WebSocketImpl.h"
 #include "B1WebSocketMessage.h"
 
+#include <B1Base/B1Lock.h>
 #include <B1Network/B1BaseSocket.h>
 #include <B1Util/B1UtilMacro.h>
-
-#include <B1Base/B1Lock.h>
 
 using namespace BnD;
 

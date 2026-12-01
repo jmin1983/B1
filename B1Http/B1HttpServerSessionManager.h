@@ -16,6 +16,7 @@
 #pragma once
 #endif
 
+#include <B1Base/B1Lock.h>
 #include <B1Network/B1BaseSessionManager.h>
 
 namespace BnD {

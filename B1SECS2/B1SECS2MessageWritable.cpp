@@ -95,7 +95,7 @@ bool B1SECS2MessageWritable::writeData()
         return false;
     }
     appendToLogString(data, &log);
-    B1LOG(log.cString());
+    B1LOG("%s", log.cString());
     std::vector<std::vector<uint8> >(data.size()).swap(_items);
     size_t index = 0;
     for (auto d : data) {

@@ -96,13 +96,13 @@ void B1PathGraph::setEdgeAdditionalCost(int32 idFrom, int32 idTo, size_t index, 
     auto itrTo = _items.find(idTo);
     if (itrFrom == _items.end() ||
         itrTo == _items.end()) {
-        B1LOG("edge add_cost changed but invalid id: id[%d][%d], index[%d], cost[%d]", idFrom, idTo, index, cost);
+        B1LOG("edge add_cost changed but invalid id: id[%d][%d], index[%u], cost[%d]", idFrom, idTo, static_cast<uint32>(index), cost);
         return;
     }
     auto jtr = itrFrom->second._adjacencyItems.find(&itrTo->second);
     if (jtr == itrFrom->second._adjacencyItems.end() ||
         jtr->second.size() <= index) {
-        B1LOG("edge add_cost changed but invalid index: id[%d][%d], index[%d], cost[%d]", idFrom, idTo, index, cost);
+        B1LOG("edge add_cost changed but invalid index: id[%d][%d], index[%u], cost[%d]", idFrom, idTo, static_cast<uint32>(index), cost);
         return;
     }
     //B1LOG("edge add_cost changed: id[%d][%d], index[%d], cost[%d]", idFrom, idTo, index, cost);

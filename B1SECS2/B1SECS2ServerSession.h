@@ -23,6 +23,7 @@
 #include <B1SECS2/B1SECS2DataManager.h>
 #include <B1Util/B1TimeChecker.h>
 
+#include <atomic>
 #include <map>
 
 namespace BnD {
@@ -45,7 +46,7 @@ namespace BnD {
         B1TimeChecker _t8Checker;
         bool _selected; //  is HSMS.
         B1HSMSMessage _lastMessage;
-        uint64 _lastLinkTestTick;
+        std::atomic<uint64> _lastLinkTestTick;
         uint32 _timeoutT3;          //  disabled if value is 0.
         uint32 _timeoutT6;          //  disabled if value is 0.
         uint32 _timeoutT7;          //  disabled if value is 0.

@@ -41,10 +41,11 @@ std::vector<uint8> B1ModbusClientPacketMaker::makeReadCoil(uint16 beginAddress, 
     data.reserve(4);
     insertUint16(beginAddress, &data);
     insertUint16(count, &data);
+    const uint16 newTransactionID = _transactionID++;
     if (transactionID) {
-        *transactionID = _transactionID;
+        *transactionID = newTransactionID;
     }
-    return makeFunctionData(_transactionID++, B1ModbusProtocol::FUNCTION_CODE_READ_COIL, data);
+    return makeFunctionData(newTransactionID, B1ModbusProtocol::FUNCTION_CODE_READ_COIL, data);
 }
 
 std::vector<uint8> B1ModbusClientPacketMaker::makeWriteSingleCoil(uint16 address, uint16 value)
@@ -83,10 +84,11 @@ std::vector<uint8> B1ModbusClientPacketMaker::makeReadHoldingRegisters(uint16 be
     data.reserve(4);
     insertUint16(beginAddress, &data);
     insertUint16(count, &data);
+    const uint16 newTransactionID = _transactionID++;
     if (transactionID) {
-        *transactionID = _transactionID;
+        *transactionID = newTransactionID;
     }
-    return makeFunctionData(_transactionID++, B1ModbusProtocol::FUNCTION_CODE_READ_HOLDING_REGISTERS, data);
+    return makeFunctionData(newTransactionID, B1ModbusProtocol::FUNCTION_CODE_READ_HOLDING_REGISTERS, data);
 }
 
 std::vector<uint8> B1ModbusClientPacketMaker::makeWriteSingleRegister(uint16 address, uint16 value)

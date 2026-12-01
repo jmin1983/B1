@@ -26,7 +26,8 @@ B1BasePacketAnalyzer::~B1BasePacketAnalyzer()
 
 bool B1BasePacketAnalyzer::analyzeData(const uint8* data, size_t size)
 {
-    if (_recvdBuffer.empty() != true) {
+    const bool buffered = _recvdBuffer.empty() != true;
+    if (buffered) {
         if (size > 0) {
             _recvdBuffer.insert(_recvdBuffer.end(), data, data + size);
         }
@@ -34,12 +35,12 @@ bool B1BasePacketAnalyzer::analyzeData(const uint8* data, size_t size)
         size = _recvdBuffer.size();
     }
     if (size < 1 || nullptr == data) {
-        B1LOG("invalid data size or empty data: size[%d]", size);
+        B1LOG("invalid data size or empty data: size[%u]", static_cast<uint32>(size));
         assert(false);
         return false;
     }
     if (size > CONSTS_MAX_DATA_SIZE) {
-        B1LOG("data size is TOO BIG: limit_size[%u], recvd_size[%u]", CONSTS_MAX_DATA_SIZE, size);
+        B1LOG("data size is TOO BIG: limit_size[%u], recvd_size[%u]", CONSTS_MAX_DATA_SIZE, static_cast<uint32>(size));
         assert(false);
         return false;
     }
@@ -48,14 +49,14 @@ bool B1BasePacketAnalyzer::analyzeData(const uint8* data, size_t size)
         size_t packetPos = 0;
         auto result = implAnalyzeData((uint8*)data + pos, size - pos, &packetPos);
         if (ANALYZE_RESULT_FAIL == result) {
-            B1LOG("analyze data failed: size[%u], pos[%u]", size, pos + packetPos);
+            B1LOG("analyze data failed: size[%u], pos[%u]", static_cast<uint32>(size), static_cast<uint32>(pos + packetPos));
             return false;
         }
         if (ANALYZE_RESULT_NOT_ENOUTH_DATA == result) {
             break;
         }
         if (packetPos < 1 || size - pos < packetPos) {
-            B1LOG("invalid packet recved: size[%u], pos[%u], packet_pos[%u]", size, pos, packetPos);
+            B1LOG("invalid packet recved: size[%u], pos[%u], packet_pos[%u]", static_cast<uint32>(size), static_cast<uint32>(pos), static_cast<uint32>(packetPos));
             assert(false);
             return false;
         }
@@ -64,9 +65,11 @@ bool B1BasePacketAnalyzer::analyzeData(const uint8* data, size_t size)
     if (pos == size) {
         _recvdBuffer.clear();
     }
+    else if (buffered) {
+        _recvdBuffer.erase(_recvdBuffer.begin(), _recvdBuffer.begin() + pos);
+    }
     else {
-        std::vector<uint8> newBuffer((uint8*)data + pos, (uint8*)data + size);   //  data may point to _recvdBuffer.
-        _recvdBuffer.swap(newBuffer);
+        _recvdBuffer.assign(data + pos, data + size);
     }
     return true;
 }

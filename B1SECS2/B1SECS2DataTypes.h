@@ -16,10 +16,11 @@
 #pragma once
 #endif
 
+#include <B1SECS2/B1SECS2Data.h>
+
 #include <list>
 
 namespace BnD {
-    class B1SECS2Data;
     class B1SECS2DataManager;
     class B1SECS2DataBase {
     public:
@@ -104,6 +105,7 @@ namespace BnD {
     class B1SECS2Data##d : public B1SECS2DataBase { public:\
         B1SECS2Data##d(const B1SECS2DataManager* manager) : B1SECS2DataBase(INDEX_##d, manager) {}\
         B1SECS2Data##d(std::shared_ptr<B1SECS2Data> data) : B1SECS2DataBase(INDEX_##d, data) {}\
+        B1SECS2Data##d* clone() const override { return new B1SECS2Data##d(std::shared_ptr<B1SECS2Data>(data()->clone())); }\
     }
 #define SECS2_DATA_VAR_TYPE_IMPL(d) \
     class B1SECS2Data##d : public B1SECS2DataBase { public:\

@@ -35,15 +35,21 @@ namespace BnD {
     public:
         B1Acceptor(const B1IOContext* context);
         virtual ~B1Acceptor();
+    protected:
+        enum CONSTS {
+            CONSTS_ACCEPT_RETRY_INTERVAL = 1000,
+        };
     private:
         const B1IOContext* _context;
     protected:
         std::shared_ptr<boost::asio::ip::tcp::acceptor> _acceptor;
+        std::shared_ptr<boost::asio::steady_timer> _retryTimer;
         std::atomic<bool> _closed;
         B1RecursiveLock _listenerLock;     //  recursive: finalize() can be called in a listener callback(io thread).
         B1AcceptorListener* _listener;
     private:
         void acceptComplete(std::shared_ptr<B1ServerSocket> serverSocket, const boost::system::error_code& error);
+        void acceptLater();
     protected:
         void accept();
     public:

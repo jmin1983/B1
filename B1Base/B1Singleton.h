@@ -32,21 +32,20 @@ namespace BnD {
     template <typename T>
     class B1Singleton {
     private:
-        static T* _singleton;
+        static B1Singleton<T>* _singleton;
     public:
         B1Singleton()
         {
-            assert(0 == _singleton);
-            std::ptrdiff_t offset = (std::ptrdiff_t)(T*)1 - (std::ptrdiff_t)(B1Singleton<T>*)1;
-            _singleton = (T*)(this + offset);
+            assert(nullptr == _singleton);
+            _singleton = this;
         }
         virtual ~B1Singleton()
         {
-            _singleton = 0;
+            _singleton = nullptr;
         }
         static T* get()
         {
-            return _singleton;
+            return static_cast<T*>(_singleton);
         }
         template <typename U>
         static U* getTemplate()
@@ -56,12 +55,12 @@ namespace BnD {
         template <typename U>
         static U* getTemplateStatic()
         {
-            return static_cast<U*>(_singleton);
+            return static_cast<U*>(get());
         }
     };
 
     template <typename T>
-    T* B1Singleton<T>::_singleton = 0;
+    B1Singleton<T>* B1Singleton<T>::_singleton = nullptr;
 }   //  !BnD
 
 #endif  // !_B1BASE_SINGLETON_H

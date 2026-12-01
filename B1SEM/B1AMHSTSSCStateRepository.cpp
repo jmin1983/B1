@@ -42,7 +42,7 @@ bool B1AMHSTSSCStateRepository::setSystemState(SYSTEM_STATE newState)
     if (SYSTEM_STATE::NONE == currentState && SYSTEM_STATE::TSSC_INIT == newState) {
         _systemState = newState;
         _lock->unlock();
-        B1LOG("onActionTSSCAutoInitiated: state[%d]->[%d]", currentState, newState);
+        B1LOG("onActionTSSCAutoInitiated: state[%d]->[%d]", static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionTSSCAutoInitiated(currentState, newState);
         }
@@ -51,7 +51,7 @@ bool B1AMHSTSSCStateRepository::setSystemState(SYSTEM_STATE newState)
     else if (SYSTEM_STATE::TSSC_INIT == currentState && SYSTEM_STATE::PAUSED == newState) {
         _systemState = newState;
         _lock->unlock();
-        B1LOG("onActionTSSCPaused: state[%d]->[%d]", currentState, newState);
+        B1LOG("onActionTSSCPaused: state[%d]->[%d]", static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionTSSCPaused(currentState, newState);
         }
@@ -60,7 +60,7 @@ bool B1AMHSTSSCStateRepository::setSystemState(SYSTEM_STATE newState)
     else if (SYSTEM_STATE::PAUSED == currentState && SYSTEM_STATE::AUTO == newState) {
         _systemState = newState;
         _lock->unlock();
-        B1LOG("onActionTSSCAutoCompleted: state[%d]->[%d]", currentState, newState);
+        B1LOG("onActionTSSCAutoCompleted: state[%d]->[%d]", static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionTSSCAutoCompleted(currentState, newState);
         }
@@ -69,7 +69,7 @@ bool B1AMHSTSSCStateRepository::setSystemState(SYSTEM_STATE newState)
     else if (SYSTEM_STATE::AUTO == currentState && SYSTEM_STATE::PAUSING == newState) {
         _systemState = newState;
         _lock->unlock();
-        B1LOG("onActionTSSCPauseInitiated: state[%d]->[%d]", currentState, newState);
+        B1LOG("onActionTSSCPauseInitiated: state[%d]->[%d]", static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionTSSCPauseInitiated(currentState, newState);
         }
@@ -78,7 +78,7 @@ bool B1AMHSTSSCStateRepository::setSystemState(SYSTEM_STATE newState)
     else if (SYSTEM_STATE::PAUSING == currentState && SYSTEM_STATE::AUTO == newState) {
         _systemState = newState;
         _lock->unlock();
-        B1LOG("onActionTSSCAutoCompleted: state[%d]->[%d]", currentState, newState);
+        B1LOG("onActionTSSCAutoCompleted: state[%d]->[%d]", static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionTSSCAutoCompleted(currentState, newState);
         }
@@ -87,7 +87,7 @@ bool B1AMHSTSSCStateRepository::setSystemState(SYSTEM_STATE newState)
     else if (SYSTEM_STATE::PAUSING == currentState && SYSTEM_STATE::PAUSED == newState) {
         _systemState = newState;
         _lock->unlock();
-        B1LOG("onActionTSSCPauseCompleted: state[%d]->[%d]", currentState, newState);
+        B1LOG("onActionTSSCPauseCompleted: state[%d]->[%d]", static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionTSSCPauseCompleted(currentState, newState);
         }

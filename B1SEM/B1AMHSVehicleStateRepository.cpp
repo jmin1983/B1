@@ -48,7 +48,7 @@ bool B1AMHSVehicleStateRepository::setVehicleActivityState(int32 id, VEHICLE_ACT
     if (VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_ENROUTE == currentState && VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_PARKED == newState) {
         itr->second._activityState = newState;
         _lock->unlock();
-        B1LOG("onActionVehicleArrived: id[%d], state[%d]->[%d]", id, currentState, newState);
+        B1LOG("onActionVehicleArrived: id[%d], state[%d]->[%d]", id, static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionVehicleArrived(id, currentState, newState);
         }
@@ -57,7 +57,7 @@ bool B1AMHSVehicleStateRepository::setVehicleActivityState(int32 id, VEHICLE_ACT
     else if (VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_PARKED == currentState && VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_ENROUTE == newState) {
         itr->second._activityState = newState;
         _lock->unlock();
-        B1LOG("onActionVehicleDeparted: id[%d], state[%d]->[%d]", id, currentState, newState);
+        B1LOG("onActionVehicleDeparted: id[%d], state[%d]->[%d]", id, static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionVehicleDeparted(id, currentState, newState);
         }
@@ -66,7 +66,7 @@ bool B1AMHSVehicleStateRepository::setVehicleActivityState(int32 id, VEHICLE_ACT
     else if (VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_PARKED == currentState && VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_ACQUIRING == newState) {
         itr->second._activityState = newState;
         _lock->unlock();
-        B1LOG("onActionVehicleAcquireStarted: id[%d], state[%d]->[%d]", id, currentState, newState);
+        B1LOG("onActionVehicleAcquireStarted: id[%d], state[%d]->[%d]", id, static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionVehicleAcquireStarted(id, currentState, newState);
         }
@@ -75,7 +75,7 @@ bool B1AMHSVehicleStateRepository::setVehicleActivityState(int32 id, VEHICLE_ACT
     else if (VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_ACQUIRING == currentState && VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_PARKED == newState) {
         itr->second._activityState = newState;
         _lock->unlock();
-        B1LOG("onActionVehicleAcquireCompleted: id[%d], state[%d]->[%d]", id, currentState, newState);
+        B1LOG("onActionVehicleAcquireCompleted: id[%d], state[%d]->[%d]", id, static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionVehicleAcquireCompleted(id, currentState, newState);
         }
@@ -84,7 +84,7 @@ bool B1AMHSVehicleStateRepository::setVehicleActivityState(int32 id, VEHICLE_ACT
     else if (VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_PARKED == currentState && VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_DEPOSITING == newState) {
         itr->second._activityState = newState;
         _lock->unlock();
-        B1LOG("onActionVehicleDepositStarted: id[%d], state[%d]->[%d]", id, currentState, newState);
+        B1LOG("onActionVehicleDepositStarted: id[%d], state[%d]->[%d]", id, static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionVehicleDepositStarted(id, currentState, newState);
         }
@@ -93,7 +93,7 @@ bool B1AMHSVehicleStateRepository::setVehicleActivityState(int32 id, VEHICLE_ACT
     else if (VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_DEPOSITING == currentState && VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_PARKED == newState) {
         itr->second._activityState = newState;
         _lock->unlock();
-        B1LOG("onActionVehicleDepositCompleted: id[%d], state[%d]->[%d]", id, currentState, newState);
+        B1LOG("onActionVehicleDepositCompleted: id[%d], state[%d]->[%d]", id, static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionVehicleDepositCompleted(id, currentState, newState);
         }
@@ -102,7 +102,7 @@ bool B1AMHSVehicleStateRepository::setVehicleActivityState(int32 id, VEHICLE_ACT
     else if (VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_ACQUIRING == currentState && VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_DEPOSITING == newState) {
         itr->second._activityState = newState;
         _lock->unlock();
-        B1LOG("onActionVehicleDepositStarted: id[%d], state[%d]->[%d]", id, currentState, newState);
+        B1LOG("onActionVehicleDepositStarted: id[%d], state[%d]->[%d]", id, static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionVehicleDepositStarted(id, currentState, newState);
         }
@@ -111,7 +111,7 @@ bool B1AMHSVehicleStateRepository::setVehicleActivityState(int32 id, VEHICLE_ACT
     else if (VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_DEPOSITING == currentState && VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_ACQUIRING == newState) {
         itr->second._activityState = newState;
         _lock->unlock();
-        B1LOG("onActionVehicleAcquireStarted: id[%d], state[%d]->[%d]", id, currentState, newState);
+        B1LOG("onActionVehicleAcquireStarted: id[%d], state[%d]->[%d]", id, static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionVehicleAcquireStarted(id, currentState, newState);
         }
@@ -120,7 +120,7 @@ bool B1AMHSVehicleStateRepository::setVehicleActivityState(int32 id, VEHICLE_ACT
     else if (isStateAssigned(currentState) && VEHICLE_ACT_STATE::INSTALLED_NOT_ASSIGNED == newState) {
         itr->second._activityState = newState;
         _lock->unlock();
-        B1LOG("onActionVehicleUnassigned: id[%d], state[%d]->[%d]", id, currentState, newState);
+        B1LOG("onActionVehicleUnassigned: id[%d], state[%d]->[%d]", id, static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionVehicleUnassigned(id, currentState, newState);
         }
@@ -129,7 +129,7 @@ bool B1AMHSVehicleStateRepository::setVehicleActivityState(int32 id, VEHICLE_ACT
     else if (VEHICLE_ACT_STATE::INSTALLED_NOT_ASSIGNED == currentState && isStateAssigned(newState)) {
         itr->second._activityState = newState;
         _lock->unlock();
-        B1LOG("onActionVehicleAssigned: id[%d], state[%d]->[%d]", id, currentState, newState);
+        B1LOG("onActionVehicleAssigned: id[%d], state[%d]->[%d]", id, static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionVehicleAssigned(id, currentState, newState);
         }
@@ -138,7 +138,7 @@ bool B1AMHSVehicleStateRepository::setVehicleActivityState(int32 id, VEHICLE_ACT
     else if (isStateInstalled(currentState) && VEHICLE_ACT_STATE::REMOVED == newState) {
         itr->second._activityState = newState;
         _lock->unlock();
-        B1LOG("onActionVehicleRemoved: id[%d], state[%d]->[%d]", id, currentState, newState);
+        B1LOG("onActionVehicleRemoved: id[%d], state[%d]->[%d]", id, static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionVehicleRemoved(id, currentState, newState);
         }
@@ -147,7 +147,7 @@ bool B1AMHSVehicleStateRepository::setVehicleActivityState(int32 id, VEHICLE_ACT
     else if (VEHICLE_ACT_STATE::REMOVED == currentState && isStateInstalled(newState)) {
         itr->second._activityState = newState;
         _lock->unlock();
-        B1LOG("onActionVehicleInstalled: id[%d], state[%d]->[%d]", id, currentState, newState);
+        B1LOG("onActionVehicleInstalled: id[%d], state[%d]->[%d]", id, static_cast<int32>(currentState), static_cast<int32>(newState));
         if (_listener) {
             _listener->onActionVehicleInstalled(id, currentState, newState);
         }

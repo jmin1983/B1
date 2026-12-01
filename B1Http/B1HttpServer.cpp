@@ -39,7 +39,7 @@ void B1HttpServer::onHttpServerSessionUpgradeRequested(B1ServerSocket* serverSoc
     auto baseSession = sessionManager()->getBaseSession(baseSocket);
 
     //  called in the read handler of the http session(io thread).
-    //  finalizeSession() destroys the readWriteImpl of the http session, and releasing baseSession at the end of this function destroys the http session itself.
+    //  finalizeSession() detaches the http session from the socket, and releasing baseSession at the end of this function destroys the http session itself(with its readWriteImpl).
     //  callers(B1HttpServerSession::onReadComplete(), B1HttpServerReadWriteImpl::implOnReadComplete(), B1BaseReadWriteImpl::readComplete()) must not access their members after this returns.
     //  httpMessage refers to the member of the readWriteImpl. copy it before finalizeSession().
     auto httpMessageMoved = std::move(httpMessage);

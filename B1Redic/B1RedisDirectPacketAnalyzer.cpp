@@ -36,7 +36,7 @@ auto B1RedisDirectPacketAnalyzer::implAnalyzeData(uint8* data, size_t size, size
         default:
             break;
     }
-    B1LOG("Unknown type: prefix[%c], size[%d], recvdBuffer_size[%d]", prefix, size, _recvdBuffer.size());
+    B1LOG("Unknown type: prefix[%c], size[%u], recvdBuffer_size[%u]", prefix, static_cast<uint32>(size), static_cast<uint32>(_recvdBuffer.size()));
     assert(false);
     return ANALYZE_RESULT_FAIL;
 }

@@ -16,9 +16,9 @@
 #pragma once
 #endif
 
-#include <B1Base/B1Condition.h>
 #include <B1Base/B1String.h>
 
+#include <atomic>
 #include <map>
 
 namespace BnD {
@@ -41,8 +41,8 @@ namespace BnD {
         const B1String _buildDate;
         const B1String _mainServiceName;
         const B1String _systemServiceName;
-        MAIN_SERVICE_STATUS _mainServiceStatus;
-        B1Condition _mainCondition;
+        std::atomic<MAIN_SERVICE_STATUS> _mainServiceStatus;
+        std::atomic<bool> _stopRequested;
     protected:
         virtual bool implStart() { return true; }
         virtual bool implWorking() { return true; } //  return false to stop B1MainService

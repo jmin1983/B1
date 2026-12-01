@@ -18,13 +18,15 @@
 
 #include <B1PLC/B1ModbusPacketMaker.h>
 
+#include <atomic>
+
 namespace BnD {
     class B1ModbusClientPacketMaker : public B1ModbusPacketMaker {
     public:
         B1ModbusClientPacketMaker();
         virtual ~B1ModbusClientPacketMaker();
     private:
-        uint16 _transactionID;
+        std::atomic<uint16> _transactionID;
     public:
         void initialze() { _transactionID = 0; }
         std::vector<uint8> makeReadDiscreteInputs(uint16 beginAddress, uint16 count);

@@ -51,7 +51,7 @@ void B1SECS2Message::appendStringDepth0(const B1String& text, B1String* string) 
 
 void B1SECS2Message::appendStringDepth0List(size_t size, B1String* string) const
 {
-    string->appendf("<L %u\n", size);
+    string->appendf("<L %u\n", static_cast<uint32>(size));
 }
 
 void B1SECS2Message::appendStringDepth1(const B1String& text, B1String* string) const
@@ -61,7 +61,7 @@ void B1SECS2Message::appendStringDepth1(const B1String& text, B1String* string) 
 
 void B1SECS2Message::appendStringDepth1List(size_t size, B1String* string) const
 {
-    string->appendf("  <L %u\n", size);
+    string->appendf("  <L %u\n", static_cast<uint32>(size));
 }
 
 void B1SECS2Message::appendStringDepth2(const B1String& text, B1String* string) const
@@ -71,7 +71,7 @@ void B1SECS2Message::appendStringDepth2(const B1String& text, B1String* string) 
 
 void B1SECS2Message::appendStringDepth2List(size_t size, B1String* string) const
 {
-    string->appendf("    <L %u\n", size);
+    string->appendf("    <L %u\n", static_cast<uint32>(size));
 }
 
 void B1SECS2Message::appendStringDepth3(const B1String& text, B1String* string) const
@@ -81,7 +81,7 @@ void B1SECS2Message::appendStringDepth3(const B1String& text, B1String* string) 
 
 void B1SECS2Message::appendStringDepth3List(size_t size, B1String* string) const
 {
-    string->appendf("      <L %u\n", size);
+    string->appendf("      <L %u\n", static_cast<uint32>(size));
 }
 
 void B1SECS2Message::appendStringDepth4(const B1String& text, B1String* string) const

@@ -17,6 +17,7 @@ using namespace BnD;
 B1BasePLCManager::B1BasePLCManager()
     : _coils()
     , _holdingRegisters()
+    , _valuesLock()
 {
 }
 
@@ -41,13 +42,27 @@ bool B1BasePLCManager::process()
     return implProcess();
 }
 
+std::vector<bool> B1BasePLCManager::coils() const
+{
+    B1AutoLock al(_valuesLock);
+    return _coils;
+}
+
+std::vector<uint16> B1BasePLCManager::holdingRegisters() const
+{
+    B1AutoLock al(_valuesLock);
+    return _holdingRegisters;
+}
+
 bool B1BasePLCManager::isCoilSet(uint16 address) const
 {
+    B1AutoLock al(_valuesLock);
     return _coils.size() > address ? _coils[address] : false;
 }
 
 uint16 B1BasePLCManager::holdingRegisterValue(uint16 address) const
 {
+    B1AutoLock al(_valuesLock);
     return _holdingRegisters.size() > address ? _holdingRegisters[address] : 0;
 }
 

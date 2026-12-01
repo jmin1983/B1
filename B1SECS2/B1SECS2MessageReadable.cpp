@@ -95,6 +95,6 @@ bool B1SECS2MessageReadable::readData()
         return false;
     }
     log += toString();
-    B1LOG(log.cString());
+    B1LOG("%s", log.cString());
     return result;
 }

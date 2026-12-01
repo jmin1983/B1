@@ -44,7 +44,7 @@ namespace BnD {
         };
     private:
         Status _status;
-        B1Lock _statusLock;
+        mutable B1Lock _statusLock;
     protected:
 #if defined(_WIN32)
         typedef void* Handle;
@@ -69,7 +69,7 @@ namespace BnD {
         void join();
         void setPriority(PRIORITY value);
         bool isAlive() const;
-        Status status() const { return _status; }
+        Status status() const { B1AutoLock al(_statusLock); return _status; }
         static void sleep(uint32 millisecond);
         static void yield();
     };

@@ -147,7 +147,7 @@ void B1String::vformat(std::string* result, const std::string& format, va_list a
             break;
         }
 
-        if (*(i + 1) == '%') {
+        if (i + 1 != format.end() && *(i + 1) == '%') {
             result->append(si, i + 1);
             i += 2;
             si = i;
@@ -193,7 +193,10 @@ void B1String::vformat(std::string* result, const std::string& format, va_list a
             _snprintf(ts, TS_N, tf.c_str(), va_arg(args, int));
         }
         else if (*t == 's') {
-            char* s = va_arg(args, char*);
+            const char* s = va_arg(args, char*);
+            if (s == nullptr) {
+                s = "(null)";
+            }
             size_t tssn = std::strlen(s) + 1;
             if (TS_N < tssn) {
                 tss.reset(new char[tssn]);

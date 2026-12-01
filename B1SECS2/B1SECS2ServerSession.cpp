@@ -460,7 +460,7 @@ void B1SECS2ServerSession::endT3Timer(const std::vector<uint8>& systemBytes)
     }
     int32 systemByte = 0;
     toUint32FromSystemBytes(systemBytes, &systemByte);
-    B1LOG("endT3Timer: erasedCount[%d], systemByte[0x%X]", erasedCount, systemByte);
+    B1LOG("endT3Timer: erasedCount[%u], systemByte[0x%X]", static_cast<uint32>(erasedCount), systemByte);
 }
 
 bool B1SECS2ServerSession::toUint32FromSystemBytes(const std::vector<uint8>& systemBytes, int32* result) const

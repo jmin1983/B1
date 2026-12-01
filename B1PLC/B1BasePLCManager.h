@@ -16,6 +16,8 @@
 #pragma once
 #endif
 
+#include <B1Base/B1Lock.h>
+
 namespace BnD {
     class B1BasePLCManager {
     public:
@@ -24,6 +26,7 @@ namespace BnD {
     protected:
         std::vector<bool> _coils;               //  coil addresses to read.
         std::vector<uint16> _holdingRegisters;  //  holding register addresses to read.
+        mutable B1Lock _valuesLock;
     protected:
         virtual bool implInitialize(const B1String& plcAddress, uint16 plcPort) { return true; }
         virtual void implFinalize() {}
@@ -50,8 +53,8 @@ namespace BnD {
         virtual bool implIsOutOfService(int32 slaveID) { return false; }
         virtual float implGetActualPosition(int32 slaveID) { return -1.f; }
     public:
-        const std::vector<bool>& coils() const { return _coils; }
-        const std::vector<uint16>& holdingRegisters() const { return _holdingRegisters; }
+        std::vector<bool> coils() const;
+        std::vector<uint16> holdingRegisters() const;
         bool initialize(const B1String& plcAddress, uint16 plcPort, uint16 readCoilSize, uint16 readHoldingRegisterSize);
         void finalize();
         bool process();

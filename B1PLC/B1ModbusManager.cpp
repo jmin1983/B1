@@ -46,11 +46,14 @@ bool B1ModbusManager::sendUpdateMemoryValue()
         while (left > 0) {
             uint16 transactionID = 0;
             uint16 count = std::min<uint16>(left, B1ModbusProtocol::FUNCTION_CODE_READ_MAX_QTY_OF_COILS);
-            if (sendReadCoil(beginAddress, count, &transactionID) != true) {
-                return false;
-            }
-            if (_coilSentTransactionIDs.empty() != true) {
-                _coilSentTransactionIDs[beginAddress / B1ModbusProtocol::FUNCTION_CODE_READ_MAX_QTY_OF_COILS] = transactionID;
+            {
+                B1AutoLock al(_valuesLock);     //  the response can arrive before the transaction id is recorded.
+                if (sendReadCoil(beginAddress, count, &transactionID) != true) {
+                    return false;
+                }
+                if (_coilSentTransactionIDs.empty() != true) {
+                    _coilSentTransactionIDs[beginAddress / B1ModbusProtocol::FUNCTION_CODE_READ_MAX_QTY_OF_COILS] = transactionID;
+                }
             }
             B1Thread::sleep(CONSTS_SEND_DATA_INTERVAL);
             left -= count;
@@ -64,11 +67,14 @@ bool B1ModbusManager::sendUpdateMemoryValue()
         while (left > 0) {
             uint16 transactionID = 0;
             uint16 count = std::min<uint16>(left, B1ModbusProtocol::FUNCTION_CODE_READ_MAX_QTY_OF_REGISTERS);
-            if (sendReadHoldingRegisters(beginAddress, count, &transactionID) != true) {
-                return false;
-            }
-            if (_registerSentTransactionIDs.empty() != true) {
-                _registerSentTransactionIDs[beginAddress / B1ModbusProtocol::FUNCTION_CODE_READ_MAX_QTY_OF_REGISTERS] = transactionID;
+            {
+                B1AutoLock al(_valuesLock);
+                if (sendReadHoldingRegisters(beginAddress, count, &transactionID) != true) {
+                    return false;
+                }
+                if (_registerSentTransactionIDs.empty() != true) {
+                    _registerSentTransactionIDs[beginAddress / B1ModbusProtocol::FUNCTION_CODE_READ_MAX_QTY_OF_REGISTERS] = transactionID;
+                }
             }
             B1Thread::sleep(CONSTS_SEND_DATA_INTERVAL);
             left -= count;
@@ -136,6 +142,7 @@ void B1ModbusManager::onFunctionReadDiscreteInputs(const std::vector<uint8>& dat
 
 void B1ModbusManager::onFunctionReadCoil(uint16 transactionID, const std::vector<uint8>& data)
 {
+    B1AutoLock al(_valuesLock);
 #if (PRINT_UPDATED_VALUES)
     std::vector<bool> coils = _coils;
 #endif
@@ -193,6 +200,7 @@ void B1ModbusManager::onFunctionReadInputRegister(const std::vector<uint16>& dat
 
 void B1ModbusManager::onFunctionReadHoldingRegisters(uint16 transactionID, const std::vector<uint16>& data)
 {
+    B1AutoLock al(_valuesLock);
 #if (PRINT_UPDATED_VALUES)
     std::vector<uint16> holdingRegisters = _holdingRegisters;
 #endif
@@ -206,7 +214,7 @@ void B1ModbusManager::onFunctionReadHoldingRegisters(uint16 transactionID, const
         }
         beginAddress = index * B1ModbusProtocol::FUNCTION_CODE_READ_MAX_QTY_OF_REGISTERS;
     }
-    for (size_t i = 0; i < data.size(); ++i) {
+    for (size_t i = 0; i < data.size() && beginAddress + i < _holdingRegisters.size(); ++i) {
         _holdingRegisters[beginAddress + i] = data[i];
     }
 

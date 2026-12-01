@@ -146,7 +146,7 @@ auto B1SMTPPacketAnalyzer::analyzeSMTPResponse(uint8* data, size_t size, size_t*
             implOnRecvSMTPResponseTransactionFailed(std::move(message));
             break;
         default:
-            B1LOG("Unknown type: response[%d], size[%d], recvdBuffer_size[%d]", response, size, _recvdBuffer.size());
+            B1LOG("Unknown type: response[%d], size[%u], recvdBuffer_size[%u]", response, static_cast<uint32>(size), static_cast<uint32>(_recvdBuffer.size()));
             assert(false);
             return ANALYZE_RESULT_FAIL;
     }

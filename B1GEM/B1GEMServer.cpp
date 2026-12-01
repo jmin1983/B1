@@ -15,6 +15,8 @@
 #include "B1GEMServerSession.h"
 #include "B1GEMServerSessionManager.h"
 
+#include <B1Base/B1Lock.h>
+
 using namespace BnD;
 using namespace B1GEMConsts;
 
@@ -104,7 +106,7 @@ void B1GEMServer::setCommStateEnable(bool flag)
         }
     }
     onCommStateChanged(changedState);
-    B1LOG(log.cString());
+    B1LOG("%s", log.cString());
     if (flag != true) {
         disconnectAllSessions();
     }

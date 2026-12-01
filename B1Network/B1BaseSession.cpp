@@ -134,8 +134,6 @@ void B1BaseSession::finalizeSession()
     implFinalizeSession();
     if (_readWriteImpl) {
         _baseSocket->resetImpl();
-        _readWriteImpl->finalize();
-        _readWriteImpl.reset();
     }
 }
 
