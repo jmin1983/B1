@@ -74,3 +74,29 @@ void B1GEMServerSession::sendEvent(const B1SECS2DataCEID& ceID, const B1GEMDataV
         sendMessageS6F11(_secs2SessionID, makeNewSystemBytes(), owner()->nextDataID(), ceID, eventReportData);
     }
 }
+
+void B1GEMServerSession::implSendMessageS1F14(uint16 sessionID, const std::vector<uint8>& systemBytes, bool setCommunicatingResult)
+{
+    sendMessageS1F14(sessionID, systemBytes, owner()->toCOMMACK(setCommunicatingResult), owner()->modelType(), owner()->softwareRev());
+}
+
+void B1GEMServerSession::implSendMessageS1F16(uint16 sessionID, const std::vector<uint8>& systemBytes)
+{
+    sendMessageS1F16(sessionID, systemBytes, owner()->toOFLACK());
+}
+
+void B1GEMServerSession::implSendMessageS1F18(uint16 sessionID, const std::vector<uint8>& systemBytes, CONTROL_STATE controlState)
+{
+    if (CONTROL_STATE_ONLINE_REMOTE == controlState || CONTROL_STATE_ONLINE_LOCAL == controlState) {
+        sendMessageS1F18(sessionID, systemBytes, owner()->toONLACK(B1GEMDataONLACK::VALUE_EQ_ALREADY_ON_LINE));
+        return;
+    }
+    writeLog("Control State is set to ONLINE REMOTE");
+    owner()->setControlState(CONTROL_STATE_ONLINE_REMOTE);
+    sendMessageS1F18(sessionID, systemBytes, owner()->toONLACK(B1GEMDataONLACK::VALUE_ON_LINE_ACCEPTED));
+}
+
+void B1GEMServerSession::implSendMessageS2F32(uint16 sessionID, const std::vector<uint8>& systemBytes, bool result)
+{
+    sendMessageS2F32(sessionID, systemBytes, owner()->toTIACK(result));
+}

@@ -57,10 +57,10 @@ namespace BnD {
     protected:
         virtual bool isAlarmEnabled(const B1SECS2DataALID& alID) const { return true; }
         virtual bool isEventEnabled(const B1SECS2DataCEID& ceID) const { return true; }
-        virtual void implSendMessageS1F14(uint16 sessionID, const std::vector<uint8>& systemBytes, bool setCommunicatingResult) = 0;
-        virtual void implSendMessageS1F16(uint16 sessionID, const std::vector<uint8>& systemBytes) = 0;
-        virtual void implSendMessageS1F18(uint16 sessionID, const std::vector<uint8>& systemBytes, B1GEMConsts::CONTROL_STATE controlState) = 0;
-        virtual void implSendMessageS2F32(uint16 sessionID, const std::vector<uint8>& systemBytes, bool result) = 0;
+        virtual void implSendMessageS1F14(uint16 sessionID, const std::vector<uint8>& systemBytes, bool setCommunicatingResult);
+        virtual void implSendMessageS1F16(uint16 sessionID, const std::vector<uint8>& systemBytes);
+        virtual void implSendMessageS1F18(uint16 sessionID, const std::vector<uint8>& systemBytes, B1GEMConsts::CONTROL_STATE controlState);
+        virtual void implSendMessageS2F32(uint16 sessionID, const std::vector<uint8>& systemBytes, bool result);
     protected:
         B1GEMServer* owner() const;
         B1GEMDataRepository* dataRepository();

@@ -21,11 +21,13 @@
 #include <B1Util/B1LockUtil.h>
 
 #include <B1GEM/B1GEMConsts.h>
+#include <B1GEM/B1GEMDataDictionary.h>
 #include <B1GEM/B1GEMEventRepository.h>
 #include <B1GEM/B1GEMReportRepository.h>
 
 namespace BnD {
     struct B1GEMDataValueCondition;
+    class B1GEMDataManager;
     class B1GEMDataRepository;
     class B1GEMServerSessionManager;
     class B1GEMServer : public B1SECS2Server {
@@ -38,6 +40,8 @@ namespace BnD {
         std::shared_ptr<B1GEMDataRepository> _dataRepository;
     protected:
         virtual std::shared_ptr<B1BaseSessionManager> createSessionManager() override;
+        virtual B1BaseServerSession* createSession(B1ServerSocket* serverSocket) override;
+        virtual std::shared_ptr<B1SECS2DataManager> createServerSECS2DataManager() override;
         bool isAcceptableSession(B1ServerSocket* serverSocket) final;
         void onServerSessionDisconnected(B1ServerSocket* serverSocket, int32 reason) final;
     protected:
@@ -45,6 +49,7 @@ namespace BnD {
         virtual void implFinalize() override;
     protected:
         virtual std::shared_ptr<B1GEMDataRepository> createDataRepository() = 0;
+        virtual std::shared_ptr<B1GEMDataManager> createServerGEMDataManager();  //  the data dictionary of the site. default: E5 standard formats.
         virtual void onCommStateChanged(B1GEMConsts::COMM_STATE newState) const {}
         virtual void onControlStateChanged(B1GEMConsts::CONTROL_STATE newState) const {}
     protected:
@@ -55,6 +60,11 @@ namespace BnD {
         virtual B1SECS2DataDRACK toDRACK(B1GEMReportRepository::RESULT result) const = 0;
         virtual B1SECS2DataEAC toEAC(B1GEMEventRepository::RESULT result) const = 0;
         virtual B1SECS2DataLRACK toLRACK(B1GEMEventRepository::RESULT result) const = 0;
+        virtual B1SECS2DataCOMMACK toCOMMACK(bool accepted) const;   //  the value of the site. default: E5 standard values.
+        virtual B1SECS2DataOFLACK toOFLACK() const;
+        virtual B1SECS2DataONLACK toONLACK(B1GEMDataONLACK::VALUE value) const;
+        virtual B1SECS2DataTIACK toTIACK(bool accepted) const;
+        virtual B1SECS2DataHCACK toHCACK(B1GEMDataHCACK::VALUE value) const;
         virtual B1SECS2DataTIME currentTime() const = 0;
         virtual B1SECS2DataMDLN modelType() const = 0;
         virtual B1SECS2DataSOFTREV softwareRev() const = 0;
@@ -67,6 +77,7 @@ namespace BnD {
         bool isSessionEmpty() const;
         B1GEMConsts::CONTROL_STATE controlState() const;
         B1GEMDataRepository* dataRepository() const { return _dataRepository.get(); }
+        const B1GEMDataManager* gemDataManager() const;
         void sendAlarm(const B1SECS2DataALID& alID, bool isSetAlarm, bool sendRelatedCEID, const B1GEMDataValueCondition& gemCondition);
         void sendEvent(const B1SECS2DataCEID& ceID, const B1GEMDataValueCondition& gemCondition);
     };

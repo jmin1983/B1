@@ -51,6 +51,15 @@ namespace BnD {
         bool initialize(const std::map<int32, std::pair<B1AMHSSEM::VEHICLE_ACT_STATE, B1AMHSSEM::VEHICLE_AVAIL_STATE> >& states,
                         B1AMHSVehicleStateRepositoryListener* listener);
         void finalize();
+        bool setVehicleStateInstalled(int32 id);    //  REMOVED -> INSTALLED NOT ASSIGNED.
+        bool setVehicleStateRemoved(int32 id);
+        bool setVehicleStateNotAssigned(int32 id);
+        bool setVehicleStateEnroute(int32 id);      //  NOT ASSIGNED -> ASSIGNED, or departed from PARKED.
+        bool setVehicleStateParked(int32 id);
+        bool setVehicleStateAcquiring(int32 id);
+        bool setVehicleStateDepositing(int32 id);
+        void setVehicleAvailStateInService(int32 id);
+        void setVehicleAvailStateOutOfService(int32 id);
         B1AMHSSEM::VEHICLE_ACT_STATE vehicleActivityState(int32 id) const;
         B1AMHSSEM::VEHICLE_AVAIL_STATE vehicleAvailState(int32 id) const;
     };

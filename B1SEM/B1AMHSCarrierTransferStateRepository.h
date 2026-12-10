@@ -43,11 +43,11 @@ namespace BnD {
         bool isCarrierStateInstalled(B1AMHSSEM::CARRIER_STATE state) const;
         bool isTransferStateNotActive(B1AMHSSEM::TRANSFER_COMMAND_STATE state) const;
         bool isTransferStateActive(B1AMHSSEM::TRANSFER_COMMAND_STATE state) const;
-        bool addData(int64 id, std::shared_ptr<B1AMHSCarrierTransferState> data);
-        void removeData(int64 id);
     public:
         bool initialize(std::map<int64, std::shared_ptr<B1AMHSCarrierTransferState> >&& data, B1AMHSCarrierTransferStateRepositoryListener* listener);
         void finalize();
+        bool addData(int64 id, std::shared_ptr<B1AMHSCarrierTransferState> data);
+        void removeData(int64 id);
         bool setCarrierStateWaitIn(int64 id);
         bool setCarrierStateTransferring(int64 id);
         bool setCarrierStateCompleted(int64 id);

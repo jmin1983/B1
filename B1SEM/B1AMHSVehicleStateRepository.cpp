@@ -234,3 +234,48 @@ VEHICLE_AVAIL_STATE B1AMHSVehicleStateRepository::vehicleAvailState(int32 id) co
     auto itr = _states.find(id);
     return itr != _states.end() ? itr->second._availState : VEHICLE_AVAIL_STATE::NONE;
 }
+
+bool B1AMHSVehicleStateRepository::setVehicleStateInstalled(int32 id)
+{
+    return setVehicleActivityState(id, VEHICLE_ACT_STATE::INSTALLED_NOT_ASSIGNED);
+}
+
+bool B1AMHSVehicleStateRepository::setVehicleStateRemoved(int32 id)
+{
+    return setVehicleActivityState(id, VEHICLE_ACT_STATE::REMOVED);
+}
+
+bool B1AMHSVehicleStateRepository::setVehicleStateNotAssigned(int32 id)
+{
+    return setVehicleActivityState(id, VEHICLE_ACT_STATE::INSTALLED_NOT_ASSIGNED);
+}
+
+bool B1AMHSVehicleStateRepository::setVehicleStateEnroute(int32 id)
+{
+    return setVehicleActivityState(id, VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_ENROUTE);
+}
+
+bool B1AMHSVehicleStateRepository::setVehicleStateParked(int32 id)
+{
+    return setVehicleActivityState(id, VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_PARKED);
+}
+
+bool B1AMHSVehicleStateRepository::setVehicleStateAcquiring(int32 id)
+{
+    return setVehicleActivityState(id, VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_ACQUIRING);
+}
+
+bool B1AMHSVehicleStateRepository::setVehicleStateDepositing(int32 id)
+{
+    return setVehicleActivityState(id, VEHICLE_ACT_STATE::INSTALLED_ASSIGNED_DEPOSITING);
+}
+
+void B1AMHSVehicleStateRepository::setVehicleAvailStateInService(int32 id)
+{
+    setVehicleAvailState(id, VEHICLE_AVAIL_STATE::IN_SERVICE);
+}
+
+void B1AMHSVehicleStateRepository::setVehicleAvailStateOutOfService(int32 id)
+{
+    setVehicleAvailState(id, VEHICLE_AVAIL_STATE::OUT_OF_SERVICE);
+}

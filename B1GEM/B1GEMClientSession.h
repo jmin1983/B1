@@ -20,6 +20,7 @@
 #include <B1GEM/B1GEMConsts.h>
 
 namespace BnD {
+    class B1GEMDataManager;
     class B1GEMDataRepository;
     class B1GEMClientSession : public B1SECS2ClientSession {
     public:
@@ -29,14 +30,17 @@ namespace BnD {
         std::shared_ptr<B1GEMDataRepository> _dataRepository;
     protected:
         virtual std::shared_ptr<B1GEMDataRepository> createDataRepository() = 0;
+        virtual std::shared_ptr<B1GEMDataManager> createClientGEMDataManager();  //  the data dictionary of the site. default: E5 standard formats.
     protected:
         virtual void onRecvMessageS1F1(bool wait, const std::vector<uint8>& systemBytes) override;
+        virtual std::shared_ptr<B1SECS2DataManager> createClientSECS2DataManager() override;
         virtual bool implInitializeSession() override;
         virtual void implFinalizeSession() override;
     protected:
         void setControlState(B1GEMConsts::CONTROL_STATE controlState);
     public:
         B1GEMConsts::COMM_STATE currentCommunicationState() const;
+        const B1GEMDataManager* gemDataManager() const;
     };
 }   //  !BnD
 

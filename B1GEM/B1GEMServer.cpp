@@ -11,11 +11,13 @@
 
 #include "B1GEM.h"
 #include "B1GEMServer.h"
+#include "B1GEMDataManager.h"
 #include "B1GEMDataRepository.h"
 #include "B1GEMServerSession.h"
 #include "B1GEMServerSessionManager.h"
 
 #include <B1Base/B1Lock.h>
+#include <B1SECS2/B1HSMSMessage.h>
 
 using namespace BnD;
 using namespace B1GEMConsts;
@@ -35,6 +37,26 @@ B1GEMServer::~B1GEMServer()
 auto B1GEMServer::createSessionManager() -> std::shared_ptr<B1BaseSessionManager>
 {
     return std::make_shared<B1GEMServerSessionManager>();
+}
+
+B1BaseServerSession* B1GEMServer::createSession(B1ServerSocket* serverSocket)
+{
+    return new B1GEMServerSession(serverSocket, this, _deviceID, this,
+                                  B1HSMSMessage::TIME_OUT_DEFAULT_T3,
+                                  B1HSMSMessage::TIME_OUT_DEFAULT_T6,
+                                  B1HSMSMessage::TIME_OUT_DEFAULT_T7,
+                                  B1HSMSMessage::TIME_OUT_DEFAULT_T8,
+                                  B1HSMSMessage::TIME_OUT_DEFAULT_LINK_TEST);
+}
+
+auto B1GEMServer::createServerSECS2DataManager() -> std::shared_ptr<B1SECS2DataManager>
+{
+    return createServerGEMDataManager();
+}
+
+auto B1GEMServer::createServerGEMDataManager() -> std::shared_ptr<B1GEMDataManager>
+{
+    return std::make_shared<B1GEMDataManager>();
 }
 
 bool B1GEMServer::isAcceptableSession(B1ServerSocket* serverSocket)
@@ -180,4 +202,36 @@ void B1GEMServer::sendAlarm(const B1SECS2DataALID& alID, bool isSetAlarm, bool s
 void B1GEMServer::sendEvent(const B1SECS2DataCEID& ceID, const B1GEMDataValueCondition& gemCondition)
 {
     sessionManager()->sendEvent(ceID, gemCondition);
+}
+
+B1SECS2DataCOMMACK B1GEMServer::toCOMMACK(bool accepted) const
+{
+    return B1SECS2DataCOMMACK(gemDataManager()->newDataNumber(B1SECS2DataBase::INDEX_COMMACK,
+                                                              accepted ? B1GEMDataCOMMACK::VALUE_ACCEPTED : B1GEMDataCOMMACK::VALUE_DENIED_TRY_AGAIN));
+}
+
+B1SECS2DataOFLACK B1GEMServer::toOFLACK() const
+{
+    return B1SECS2DataOFLACK(gemDataManager()->newDataNumber(B1SECS2DataBase::INDEX_OFLACK, B1GEMDataOFLACK::VALUE_OFF_LINE_ACKNOWLEDGE));
+}
+
+B1SECS2DataONLACK B1GEMServer::toONLACK(B1GEMDataONLACK::VALUE value) const
+{
+    return B1SECS2DataONLACK(gemDataManager()->newDataNumber(B1SECS2DataBase::INDEX_ONLACK, value));
+}
+
+B1SECS2DataTIACK B1GEMServer::toTIACK(bool accepted) const
+{
+    return B1SECS2DataTIACK(gemDataManager()->newDataNumber(B1SECS2DataBase::INDEX_TIACK,
+                                                            accepted ? B1GEMDataTIACK::VALUE_OK : B1GEMDataTIACK::VALUE_ERROR_NOT_DONE));
+}
+
+B1SECS2DataHCACK B1GEMServer::toHCACK(B1GEMDataHCACK::VALUE value) const
+{
+    return B1SECS2DataHCACK(gemDataManager()->newDataNumber(B1SECS2DataBase::INDEX_HCACK, value));
+}
+
+const B1GEMDataManager* B1GEMServer::gemDataManager() const
+{
+    return dynamic_cast<const B1GEMDataManager*>(serverSecs2DataManager());
 }
