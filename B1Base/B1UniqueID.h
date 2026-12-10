@@ -30,11 +30,15 @@ namespace BnD {
         virtual ~B1UniqueID();
     private:
         FILE* _fp;
+        B1String _filePath;
         B1Lock _lock;
         int64 _lastID;
         std::pair<int64, int64> _range; //  pair<begin, end> begin <= x < end.
-    private:
-        bool writeLastIDToFile();
+    protected:
+        virtual bool implReadLastID(int64* lastID);     //  set -1 if no stored value. return false if the storage can not be read.
+        virtual bool implWriteLastID(int64 lastID);
+    protected:
+        bool initializeID(int64 begin, int64 end);
     public:
         bool initialize(int64 begin, int64 end, const B1String& dirPath, const B1String& fileName);
         void finalize();
